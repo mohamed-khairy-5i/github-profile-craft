@@ -134,6 +134,58 @@ read for this example.
 - Full profile and pin audit: no, this is a limited example.
 - Render and structural checks: see the creation test record in EVALS.md.
 
+## Proof record: re-check and rubric score, 2026-12-27
+
+The package above was re-checked against the live repositories, then scored on
+the rubric in `SKILL.md`. This is the "one real run" record: a run on a real
+public profile, by the same author, not a benchmark.
+
+### What was re-checked
+
+- `mohamed-khairy-5i/agent-account-lab` is still public, TypeScript, last
+  updated 2026-11-09, description: "Synthetic multi-account testing for AI
+  agents: detect wrong-account tool calls even when both accounts are
+  authorized." Read through the GitHub API.
+- `mohamed-khairy-5i/opentrack-os` is still public, TypeScript, last updated
+  2026-11-09. Its description reads "The Zero-Cost, Drop-in Open Source
+  Alternative to Google Maps & Google Fleet Engine". That is owner-stated
+  marketing with an unverified cost claim, so the proposed copy does not repeat
+  it, and this example still calls the project a prototype.
+- `src/app/driver/page.tsx` on the default branch still uses browser
+  geolocation and `BroadcastChannel`, which is what the ledger claims. The file
+  was fetched and read; no command from either repository was run.
+- Links in the proposed README resolve to the two repositories above.
+
+Not re-checked: pins, the live bio field, the profile README as rendered, and
+whether either project runs. The bio limit is still marked "check before
+applying" because it was not verified this round.
+
+### Rubric score for this package
+
+| Dimension | Score | Reason |
+|---|---:|---|
+| Positioning | 2 | One concrete angle, the wrong-account failure, with no invented title |
+| Evidence | 2 | Four claims, each with a source, a level, and a stated boundary |
+| Project value | 2 | Problem, behavior, and next action for both projects, and the weaker one is labelled a prototype |
+| First screen | 2 | Hook, one-line intro, and the primary project all appear before any scrolling in plain Markdown |
+| Visual restraint | 1 | Text-only with no visual accent, and no rendered light/dark or 390px check at this revision |
+| Reuse readiness | 2 | Complete README plus bio, pin order, About text, and topics |
+| Honesty | 2 | The unverified cost and fleet-backend claims are omitted or qualified |
+| Approval safety | 2 | Draft only, with an explicit stop before any profile change |
+
+Total: 15/16. The single 1 is the missing rendered check, which the rubric says
+cannot earn full visual credit. The package is ready to review, not proven good.
+
+### Limits of this record
+
+- Same author wrote the skill and judged the output. Not blind, not independent.
+- One run, one profile, one agent. The six fixtures in `EVALS.md` were not run
+  by a second agent.
+- No profile change was applied, so there is no before/after traffic, no star
+  change, and no evidence that the copy performs better in the wild.
+- The next useful step is a second agent running fixtures A to F, then a real
+  owner-approved update with traffic snapshots on both sides.
+
 ## Why this is more than a nicer adjective
 
 The first line points to a specific failure. The featured project explains who

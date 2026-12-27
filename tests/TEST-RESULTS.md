@@ -205,3 +205,32 @@ Documentation read for route/format grounding, not proof of execution:
 [Gemini CLI skills](https://geminicli.com/docs/cli/skills/),
 [Codex skills](https://developers.openai.com/codex/skills), and
 [Claude Code skills](https://code.claude.com/docs/en/skills).
+
+## Record, 2026-12-27: v2.2 changes
+
+What ran:
+
+- `python -m unittest discover -s tests -p "test_*.py"` executed 21 tests and
+  all passed: the 16 existing lint tests plus 5 for the directory argument
+  (missing path, a file instead of a directory, the passing path, the exit-1
+  lint failure, and the programmatic rejection).
+- The lint was run by hand against a folder that does not exist and against a
+  file path. Both printed a path error on stderr and exited 2; neither printed
+  the old "missing or empty" message.
+- The two issue templates were parsed as YAML and checked for the fields the
+  issue-form schema needs: `name`, `description`, `body`, unique item ids.
+- `compatibility` was checked against the Agent Skills specification on
+  2026-12-27: it is a defined optional field with a 500 character limit, and
+  the current value is 156 characters. It was not moved.
+- Both repositories in the worked example were re-read through the GitHub API,
+  and one source file was fetched again to confirm the claims the example
+  makes. No repository code was run.
+
+What was not done:
+
+- No second-agent run of fixtures A to F.
+- No rendered preview of the v2.2 example at desktop or narrow width, so its
+  visual dimension scores 1.
+- No live profile change, no deployment, no traffic or star measurement.
+- No execution of any competing skill listed in `references/RESEARCH.md`. The
+  comparison there is a reading of their files on 2026-12-27.
