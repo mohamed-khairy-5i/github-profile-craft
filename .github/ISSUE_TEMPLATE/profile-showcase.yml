@@ -1,0 +1,40 @@
+name: Profile showcase
+description: Offer a profile built with this skill for the examples list.
+title: "[showcase] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A showcase is listed only with the profile owner's consent. The consent
+        line below is about being listed in this repository, not about the
+        profile already being public.
+  - type: input
+    id: profile-url
+    attributes:
+      label: Profile URL
+      placeholder: https://github.com/username
+    validations:
+      required: true
+  - type: textarea
+    id: what-changed
+    attributes:
+      label: What the skill changed
+      description: Which parts of the package you used, and what you edited afterwards.
+    validations:
+      required: true
+  - type: textarea
+    id: before-after
+    attributes:
+      label: Before and after
+      description: Optional. Links or screenshots of the earlier and the current profile.
+    validations:
+      required: false
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      options:
+        - label: I own this profile, or I have the owner's permission to show it publicly in this repository's examples.
+          required: true
+        - label: This profile contains no private client work, private contact details, or other people's personal data.
+          required: true

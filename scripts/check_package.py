@@ -4,6 +4,16 @@ import argparse
 import json
 from pathlib import Path
 import re
+import sys
+
+
+def root_error(root):
+    """Explain why the directory argument cannot be linted, or return None."""
+    if not root.exists():
+        return f'{root}: no such file or directory'
+    if not root.is_dir():
+        return f'{root}: not a directory'
+    return None
 
 
 def unclosed_fence(text):
@@ -24,6 +34,9 @@ def unclosed_fence(text):
 
 
 def check(root):
+    problem = root_error(root)
+    if problem:
+        raise ValueError(problem)
     errors = []
     for name in ('PROFILE-README.md', 'PROFILE-PLAN.md'):
         path = root / name
@@ -49,10 +62,20 @@ def check(root):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('directory', type=Path)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog='Exit codes: 0 passed, 1 lint errors in the package, '
+               '2 the directory argument is unusable.')
+    parser.add_argument('directory', type=Path,
+                        help='folder that contains PROFILE-README.md and PROFILE-PLAN.md')
     args = parser.parse_args()
-    result = check(args.directory)
+    try:
+        result = check(args.directory)
+    except ValueError as exc:
+        print(f'error: {exc}', file=sys.stderr)
+        print('Pass the output folder itself, for example: '
+              'python scripts/check_package.py out/noor', file=sys.stderr)
+        raise SystemExit(2)
     print(json.dumps(result, indent=2))
     raise SystemExit(0 if result['passed'] else 1)
 

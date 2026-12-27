@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Regression tests for the optional lint tool, not tests of model quality."""
+import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -85,6 +87,55 @@ class LintTests(unittest.TestCase):
         self.put('# Invented\nUsed by a billion people.')
         self.assertTrue(check(self.root)['passed'])
         self.assertIn('facts', check(self.root)['scope'])
+
+class CliPathTests(unittest.TestCase):
+    """A bad directory argument is reported as a path error, not a missing package."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.script = Path(__file__).resolve().parents[1] / 'scripts' / 'check_package.py'
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_cli(self, target):
+        return subprocess.run([sys.executable, str(self.script), str(target)],
+                              capture_output=True, text=True)
+
+    def write_package(self):
+        (self.root / 'PROFILE-README.md').write_text('# Noor\n\nA text utility.\n', encoding='utf-8')
+        (self.root / 'PROFILE-PLAN.md').write_text('Draft. Sources checked separately.\n', encoding='utf-8')
+
+    def test_path_does_not_exist(self):
+        result = self.run_cli(self.root / 'no-such-folder')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('no such file or directory', result.stderr)
+        self.assertNotIn('missing or empty', result.stdout)
+
+    def test_path_is_not_a_directory(self):
+        target = self.root / 'PROFILE-README.md'
+        target.write_text('# Noor\n', encoding='utf-8')
+        result = self.run_cli(target)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('not a directory', result.stderr)
+        self.assertNotIn('missing or empty', result.stdout)
+
+    def test_happy_path_passes(self):
+        self.write_package()
+        result = self.run_cli(self.root)
+        self.assertEqual(result.returncode, 0)
+        self.assertTrue(json.loads(result.stdout)['passed'])
+
+    def test_lint_failure_keeps_exit_code_one(self):
+        self.write_package()
+        (self.root / 'PROFILE-README.md').write_text('# YOUR_USERNAME\n', encoding='utf-8')
+        result = self.run_cli(self.root)
+        self.assertEqual(result.returncode, 1)
+
+    def test_check_rejects_unusable_root(self):
+        with self.assertRaises(ValueError):
+            check(self.root / 'no-such-folder')
 
 
 if __name__ == '__main__':
