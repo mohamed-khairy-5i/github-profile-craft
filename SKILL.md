@@ -9,7 +9,7 @@ description: >-
 license: MIT
 compatibility: Requires an agent that reads SKILL.md. GitHub read access or supplied repository evidence is needed for personalization; write and image tools are optional.
 metadata:
-  version: "2.2"
+  version: "2.3"
 ---
 
 # GitHub Profile Craft
@@ -241,10 +241,14 @@ social proof, or unsolicited posts.
 
 For a full package, run `python scripts/check_package.py OUTPUT_DIRECTORY`
 if Python is available. It checks file presence, placeholder markers, image
-alt text and some common unsupported embeds. It does NOT verify facts, links,
-rendering, approval, or output quality. Review those separately. If unavailable,
-perform the same checks manually and state that the script was not run. A wrong
-path exits with code 2 and is not a missing package.
+alt text and some common unsupported embeds. Then run
+`python scripts/verify_profile.py OUTPUT_DIRECTORY`, which resolves relative
+links and images, requires alt text, flags risky phrases and third-party
+widgets, and needs an evidence level on every ledger row. If Python is not
+available, perform the same checks manually and say the scripts were not run.
+Neither script verifies facts, links that resolve to the wrong page, rendering,
+approval, or output quality. Review those separately. A wrong path exits with
+code 2 and is not a missing package.
 
 Grade each dimension 0 (missing), 1 (partial), or 2 (specific and complete):
 

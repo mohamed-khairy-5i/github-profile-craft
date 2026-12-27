@@ -57,6 +57,19 @@ one universal path.
 GitHub Profile Craft turns proof from real repositories into a clear, distinctive profile.
 Previously named RepoProofloom and, earlier, GitHub Profile Tuner. Same Skill, examples and tests.
 
+## What changed in v2.3
+
+- A second script, `scripts/verify_profile.py`, checks the package structure:
+  relative links and images must resolve inside the package, images must carry
+  alt text, risky phrases are reported as unverified claims, third-party widgets
+  are counted and checked against the plan, and every evidence-ledger row needs
+  `observed`, `owner-stated` or `unverified`.
+- The quality gate in `SKILL.md` runs it next to the existing lint.
+- The worked example's ledger row about the map project's Arabic/English UI now
+  carries its evidence level: the language toggle and RTL direction are visible
+  in the driver source.
+- 71 tests: the 21 existing lint tests plus 50 for the verifier.
+
 ## What changed in v2.2
 
 - Platform mechanics come first: the repository name, public visibility, root

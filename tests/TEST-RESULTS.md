@@ -262,8 +262,19 @@ What the new checks do not do:
 - The widget rule only asks whether the plan names the widget service or its alt
   text. It cannot judge whether the stated reason is a good one.
 
+Follow-up the same day, after approval:
+
+- `SKILL.md` section 7 now names `verify_profile.py` next to `check_package.py`
+  (five added lines; the file is 309 lines). `metadata.version` moved from 2.2
+  to 2.3 so the skill metadata matches the v2.3.0 tag.
+- `references/EXAMPLE.md`: the ledger row "Map project offers Arabic/English UI"
+  had no evidence level. The claim was re-checked in
+  `src/app/driver/page.tsx` on 2026-12-27 (a `lang` state, a dictionary lookup
+  and `dir="rtl"` for Arabic), so the row now reads observed by file read and
+  the source line records the re-read date. No other row changed.
+- The suite was run again after those edits: 71 tests, all passing.
+
 What was not done:
 
 - No agent-produced package from a real profile request was verified with the
   new script. The only inputs were the fixture and the throwaway package above.
-- No SKILL.md change: the workflow still calls `check_package.py` only.

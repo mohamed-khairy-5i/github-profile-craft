@@ -94,9 +94,9 @@ Do not unpin other work without auditing it and getting approval.
 | Account-selection testing is the lab's focus | Public repository README, owner-stated | Not an independent performance evaluation |
 | The lab defines test and validation scripts | `package.json`, observed by file read | Commands were not run |
 | Driver code uses geolocation and BroadcastChannel | `src/app/driver/page.tsx`, observed by file read | No cross-device backend or end-to-end behavior verified |
-| Map project offers Arabic/English UI | README and inspected driver code | Full language coverage not tested |
+| Map project offers Arabic/English UI | `src/app/driver/page.tsx`, observed by file read (language toggle and RTL direction) | Full language coverage not tested |
 
-Sources checked on 2026-11-21:
+Sources checked on 2026-11-21; the driver page was re-read on 2026-12-27:
 
 - https://github.com/mohamed-khairy-5i/agent-account-lab
 - `package.json` retrieved from that repository through GitHub's file API.
