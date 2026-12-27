@@ -57,6 +57,23 @@ one universal path.
 GitHub Profile Craft turns proof from real repositories into a clear, distinctive profile.
 Previously named RepoProofloom and, earlier, GitHub Profile Tuner. Same Skill, examples and tests.
 
+## What changed in v2.2
+
+- Platform mechanics come first: the repository name, public visibility, root
+  README, default branch, managed accounts, and the pre-2020 share step. A
+  package that never renders is not a result. See [references/PLATFORM.md](references/PLATFORM.md).
+- The current profile is scored on six checks before anything is rewritten, so
+  the plan can show a real before and after instead of an opinion.
+- Widgets have a policy instead of a blanket warning: none by default, at most
+  one if the owner asks, with the third-party request and the maintenance cost
+  stated.
+- Verification is a checklist with a command and an expected result per step,
+  including the branch check that catches a silently broken hero image.
+- The worked example now carries a dated proof record and its rubric score,
+  including what was not re-checked.
+- The lint rejects an unusable directory argument with exit code 2 instead of
+  reporting a missing package.
+
 ## What changed in v2.1
 
 - Narrow requests stay narrow. A bio-only request does not force a full redesign.
@@ -106,7 +123,8 @@ github-profile-craft/
 ├── .github/
 │   └── ISSUE_TEMPLATE/       # Bug report and consent-based showcase forms
 ├── references/               # Supporting guidance, loaded when needed
-│   ├── EXAMPLE.md             # Worked profile package
+│   ├── PLATFORM.md            # Repo mechanics, widgets, verification checklist
+│   ├── EXAMPLE.md             # Worked profile package plus proof record
 │   ├── EVALS.md               # Acceptance cases and scoring
 │   ├── RESEARCH.md            # Sources and design decisions
 │   └── ADOPTION.md            # Trial prompts and adoption plan

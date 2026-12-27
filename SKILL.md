@@ -9,7 +9,7 @@ description: >-
 license: MIT
 compatibility: Requires an agent that reads SKILL.md. GitHub read access or supplied repository evidence is needed for personalization; write and image tools are optional.
 metadata:
-  version: "2.1"
+  version: "2.2"
 ---
 
 # GitHub Profile Craft
@@ -24,19 +24,39 @@ Use this for a personal GitHub profile package or an explicitly requested part
 of it. A bio-only request gets bio proposals and evidence, not an unsolicited
 full redesign. Do not activate for debugging code, repository documentation
 unrelated to a personal profile, or a general social-media growth request.
+Organization profile pages use different mechanics; this skill does not cover
+them.
 
 For a supplied evidence snapshot, work offline: cite the supplied file paths
 and distinguish synthetic fixtures from real people. Never invent live URLs
 or claim current GitHub checks from a snapshot. For live work, use exact URLs.
 Read references/EVALS.md only when evaluating the skill, not on every profile request.
 
+## What this skill never does
+
+These are instruction-level boundaries. Your agent's permissions are the real
+limit, so state them when you hand over a package.
+
+- Change a live profile, bio, pins, repository About text, topics, or visibility
+  without the owner seeing the exact proposed change first.
+- Make a private repository public, or change any visibility, as a side effect.
+- Publish, post, or send anything. Drafts stay drafts until the owner acts.
+- Invent employers, clients, users, titles, metrics, benchmarks, testimonials,
+  traffic numbers, or "production-ready" status.
+- Buy stars or engagement, run follow/unfollow tactics, or request a token,
+  password, or other secret in a prompt.
+- Copy private repository content, client names, private contacts, or private
+  metrics into public copy without explicit permission.
+- Add tracking pixels, visitor counters, or analytics to a profile README.
+
 ## Delivery contract
 
 For a full-profile request, an audit alone is not a completed result. Deliver:
 
 1. `PROFILE-README.md`: a complete profile README, ready for review.
-2. `PROFILE-PLAN.md`: positioning, evidence ledger, proposed bio, pin order,
-   ready-to-paste About descriptions/topics, before/after critique, and checks.
+2. `PROFILE-PLAN.md`: positioning, audit scores, evidence ledger, proposed bio,
+   pin order, ready-to-paste About descriptions and topics, before/after
+   critique, missing proof, and verification status.
 3. If a visual materially helps and tools allow, an original local hero asset
    plus its editable source. Otherwise deliver a strong text-first README.
 
@@ -50,16 +70,48 @@ produces exactly one complete file. Never mix README remainder into the plan.
 
 These filenames describe deliverables, not automatic uploads. Use equivalent
 artifacts if the host lacks file tools; say what could not be created.
-Read [references/EXAMPLE.md](references/EXAMPLE.md) only if you need an example of output specificity.
-For test work, read [references/EVALS.md](references/EVALS.md). Do not copy the
-example person's positioning, handle, claims, or design into another profile.
+Read [references/EXAMPLE.md](references/EXAMPLE.md) only if you need an example
+of output specificity. For test work, read [references/EVALS.md](references/EVALS.md).
+Do not copy the example person's positioning, handle, claims, or design into
+another profile.
 
-## 1. Inspect before asking
+## 1. Confirm the mechanics before writing
+
+A profile README that never appears is a wasted package. Check these first, and
+say so plainly if one fails. Sources and exact wording are in
+[references/PLATFORM.md](references/PLATFORM.md).
+
+- A repository named exactly like the username, with matching case.
+- That repository is public.
+- It has a `README.md` in its root with any content, on the default branch.
+- Managed user accounts cannot use profile READMEs at all.
+- A same-name public repository created before July 2020 needs GitHub's manual
+  "Share to profile" step before its README appears.
+
+Note the default branch. Any raw image URL that hardcodes the wrong branch
+returns 404, and the hero image silently disappears.
+
+## 2. Inspect, audit, then ask
 
 Use available authorized GitHub tools, `gh`, or the website. Resolve the exact
 account and inspect the current profile, bio, links, README, pins, and up to six
 relevant public repos. Read implementation/configuration for the two strongest
-projects, not only their README marketing. Skip generated/build/vendor files.
+projects, not only their README marketing. Skip generated, build, and vendor files.
+
+Score the current state on the same six checks the deliverable must satisfy, 0
+(missing), 1 (partial), 2 (specific and complete):
+
+| Check | A score of 2 requires |
+|---|---|
+| First screen | A visitor can say what this person builds and which project to open |
+| Evidence | The main claims point at something inspectable, with levels kept apart |
+| Project value | Each featured project says what it does and what to open next |
+| Maintenance honesty | Nothing claims live data, tests, or automation that is not running |
+| Readability | Core meaning survives plain Markdown, narrow width, and both themes |
+| Next step | At least one real contact or entry point, no dead button |
+
+This is a before/after baseline for the plan, not a grade for the person. Report
+it as "before" and re-score the proposed README as "after", with the same checks.
 
 Record each material claim with its source and evidence level:
 
@@ -82,9 +134,10 @@ private metrics without explicit permission.
 Avoid a questionnaire. Infer a provisional audience from public work and the
 request, state that assumption in the plan, and keep producing. Ask only when
 a missing fact would make the result false or a proposed action unsafe. Omit
-unconfirmed personal details rather than filling placeholders.
+unconfirmed personal details rather than filling placeholders. If you must ask,
+ask two or three sharp questions at once, not a form.
 
-## 2. Find the angle, not an archetype label
+## 3. Find the angle, not an archetype label
 
 Privately compare three positioning directions. Choose one with the strongest
 combination of real proof, a specific audience, and a memorable contrast.
@@ -109,7 +162,7 @@ next action**. Explain the benefit in plain words before naming the stack.
 Select two or three strong projects over six empty cards. If only one is
 strong, feature one. Never fill slots for symmetry.
 
-## 3. Build a deliberate first screen
+## 4. Build a deliberate first screen
 
 Default to a low-maintenance editorial showcase: a short hook, a specific
 one-line introduction, one primary project, then supporting work. Personality
@@ -135,7 +188,26 @@ Write two genuinely different first-screen hooks internally, pick the more
 specific one, and include the rejected hook plus a brief reason in the plan.
 Do not drown the user in ten near-identical drafts.
 
-## 4. Deliver the whole profile package
+## 5. Widgets and automation: static by default
+
+Most profile failures come from decoration wrapped around nothing specific. A
+static README that still reads well in two years beats a dashboard that breaks.
+
+- Default to no dynamic widgets. Say in the plan that you left them out and why.
+- If the owner asks for one, allow at most one stats card, with the same theme
+  as the rest, real alt text, and a line in the plan naming who maintains it.
+- Say what a third-party widget costs: a badge or stats service is an image
+  request to someone else's server on every profile view. That is a privacy and
+  reliability tradeoff, not a free decoration.
+- Automation only when the owner will maintain it: a cron job that has quietly
+  stopped is worse than static text, because it presents stale data as current.
+  Before recommending it, check the current GitHub Actions documentation for
+  how scheduled workflows behave, and do not promise an unattended job will run
+  forever.
+- Never put information that only exists in a widget. If the widget fails, the
+  page must still say what the person builds.
+
+## 6. Deliver the whole profile package
 
 `PROFILE-README.md` must be finished copy, not instructions for the owner.
 Never leave TODO, YOUR_USERNAME, lorem ipsum, empty sections, or dead buttons.
@@ -143,10 +215,13 @@ If a fact is missing, omit it and explain the omission in the plan.
 
 `PROFILE-PLAN.md` contains:
 
+- Before and after scores on the six checks in section 2, with the reason for
+  each changed score.
 - Chosen audience/angle and why; assumptions clearly labeled.
+- The rejected hook and why it lost.
 - A bio proposal within GitHub's current field limit, checked before applying.
-- Ordered pin recommendations with a reason for each. Pins change manually
-  or through supported tools only after approval.
+- Ordered pin recommendations, up to GitHub's current pin limit, with a reason
+  for each. Pins change manually or through supported tools only after approval.
 - One-sentence About descriptions and a small relevant topic set for featured
   repos. Do not keyword-stuff or claim topics cause ranking improvements.
 - Evidence ledger with exact source URLs, date checked, and evidence levels.
@@ -162,15 +237,14 @@ setup steps. Drafting a launch post is optional and never permission to send
 one. No automated outreach, bought stars, follow/unfollow tactics, fabricated
 social proof, or unsolicited posts.
 
-## 5. Quality gate: revise weak output before showing it
+## 7. Quality gate: revise weak output before showing it
 
 For a full package, run `python scripts/check_package.py OUTPUT_DIRECTORY`
 if Python is available. It checks file presence, placeholder markers, image
 alt text and some common unsupported embeds. It does NOT verify facts, links,
 rendering, approval, or output quality. Review those separately. If unavailable,
-perform the same checks manually and state that the script was not run.
-
-
+perform the same checks manually and state that the script was not run. A wrong
+path exits with code 2 and is not a missing package.
 
 Grade each dimension 0 (missing), 1 (partial), or 2 (specific and complete):
 
@@ -197,15 +271,16 @@ Do not report a perfect score instead of explaining defects. Missing rendering
 checks cannot earn full visual-verification credit; a broken copyable artifact
 cannot earn full reuse-readiness credit. Fix weak parts.
 
-## 6. Verify and stop at the right boundary
+## 8. Verify and stop at the right boundary
 
 Before proposing profile deployment, check current official GitHub guidance:
 
-- The profile README uses a public repository matching the username, with a
-  nonempty root `README.md`. Check its default branch and profile rendering.
+- The profile README repository matches the username, is public, and has a
+  nonempty root `README.md` on the default branch you name.
 - Private skill-repository visibility is unrelated to profile-repo visibility.
   Never make a skill or another private repo public as a side effect.
 - Open every final destination and image you rely on. Do not guess demo URLs.
+  For a raw image URL, open it on the branch you actually wrote into.
 - Inspect actual rendering, desktop and narrow, light and dark when available.
   If render tools are absent, say visual verification was not performed.
 - Record broken links, missing image sources, and unsupported claims honestly.
@@ -219,10 +294,12 @@ its replacement. After an approved mutation, verify the resulting live state.
 ## Public references and inspiration
 
 - [GitHub: managing a profile README](https://docs.github.com/en/account-and-profile/how-tos/setting-up-and-managing-your-github-profile/customizing-your-profile/managing-your-profile-readme)
-- [GitHub: about your profile](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/about-your-profile)
+- [GitHub: pinning items to your profile](https://docs.github.com/en/account-and-profile/how-tos/setting-up-and-managing-your-github-profile/customizing-your-profile/pinning-items-to-your-profile)
+- [GitHub: about your profile](https://docs.github.com/en/account-and-profile/how-tos/setting-up-and-managing-your-github-profile/customizing-your-profile/about-your-profile)
 - [GitHub: repository topics](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics)
 - [Agent Skills specification](https://agentskills.io/specification)
 - [Agent Skills best practices](https://agentskills.io/skill-creation/best-practices)
 - [boffti/github-profile-readme](https://github.com/boffti/github-profile-readme),
   earlier inspiration for profile presentation patterns. This version adds an
-  evidence ledger, complete output contract, and explicit quality/test gates.
+  evidence ledger, a before/after audit, complete output contract, and explicit
+  quality/test gates.
