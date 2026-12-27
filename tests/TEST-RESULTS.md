@@ -273,6 +273,9 @@ Follow-up the same day, after approval:
   and `dir="rtl"` for Arabic), so the row now reads observed by file read and
   the source line records the re-read date. No other row changed.
 - The suite was run again after those edits: 71 tests, all passing.
+- Line budget: `SKILL.md` is 309 lines and the recorded budget is now 320.
+  The 212-line figure in the 2026-11-21 record above is that revision's count,
+  before the v2.2 rebuild; it is left as written rather than edited.
 
 What was not done:
 

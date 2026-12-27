@@ -27,8 +27,10 @@ career, so the bar is evidence, not polish.
    change regardless of the total.
 3. Re-read any reference the change touches, and keep the links inside the
    skill valid. A relative link that no longer resolves is a defect.
-4. Keep `SKILL.md` under the line budget recorded in `tests/TEST-RESULTS.md`.
-   Detail belongs in `references/`, loaded when needed.
+4. Keep `SKILL.md` under the 320-line budget recorded in
+   `tests/TEST-RESULTS.md`. The older 212-line figure there is from 2026-11-21,
+   before the v2.2 rebuild; the budget was raised on 2026-12-27 rather than
+   shrinking the skill. Detail belongs in `references/`, loaded when needed.
 5. Keep the frontmatter to fields the Agent Skills specification defines:
    `name`, `description`, `license`, `compatibility`, `metadata`,
    `allowed-tools`. Keep `name` matching the directory name, and stay within the
