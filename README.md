@@ -129,9 +129,12 @@ github-profile-craft/
 │   ├── RESEARCH.md            # Sources and design decisions
 │   └── ADOPTION.md            # Trial prompts and adoption plan
 ├── scripts/
-│   └── check_package.py       # Dependency-free output lint
+│   ├── check_package.py       # Dependency-free output lint
+│   └── verify_profile.py      # Links, alt text, claims, widgets, evidence ledger
 ├── tests/
 │   ├── test_check_package.py  # Lint regression tests, not model tests
+│   ├── test_verify_profile.py # Verifier regression tests
+│   ├── fixtures/verify/clean/ # Small package the verifier should pass
 │   ├── TEST-FIXTURE.md        # Fixed synthetic input
 │   ├── TEST-OUTPUTS.md        # Preserved returned artifacts
 │   └── TEST-RESULTS.md        # Executed checks and their limits
@@ -150,10 +153,33 @@ From the skill directory:
 ```sh
 python -m unittest discover -s tests -p "test_*.py"
 python scripts/check_package.py /path/to/generated-output
+python scripts/verify_profile.py /path/to/generated-output
 ```
 
-The first command tests the lint script. The second checks the two output files.
-Neither command runs a model, validates a biography or measures reach.
+`check_package.py` checks that both deliverables exist, are not empty, carry no
+placeholder markers, and have no unclosed fenced block.
+
+`verify_profile.py` checks the structure a reader would hit next, offline:
+
+| Check | Reported as |
+|---|---|
+| Both files present, named `PROFILE-README.md` and `PROFILE-PLAN.md`, readable UTF-8 | error |
+| Every relative link and image resolves to a file inside the package | error |
+| Every image has alt text, in Markdown and in `<img>` tags | error |
+| Frontmatter parses, with no duplicate keys, when a file opens with `---` | error |
+| The plan has an evidence ledger and every row carries `observed`, `owner-stated` or `unverified` | error |
+| Risky phrases: "production-ready", "100% accurate", user or download counts, "guaranteed", "best in class", "world-class", "industry-leading", "battle-tested", "zero-cost", "enterprise-grade" | warning |
+| More than one third-party widget, or a widget the plan never names with a reason | warning |
+
+Exit codes: `0` no findings, `1` findings, `2` the directory argument is
+unusable. A warning still exits 1, because it is something a person has to
+confirm rather than noise to scroll past. Add `--json` for a machine-readable
+result.
+
+Neither script checks facts, rendering, approval or quality. A clean run means
+the package is structurally sound, not that its claims are true. The first
+command above tests both scripts; it does not run a model, validate a biography
+or measure reach.
 Before you let an agent use the skill, [SECURITY.md](SECURITY.md) lists what it
 will not do, what is actually in the package, and how to pin a version.
 Changes follow [CONTRIBUTING.md](CONTRIBUTING.md).

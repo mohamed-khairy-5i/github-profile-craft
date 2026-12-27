@@ -234,3 +234,36 @@ What was not done:
 - No live profile change, no deployment, no traffic or star measurement.
 - No execution of any competing skill listed in `references/RESEARCH.md`. The
   comparison there is a reading of their files on 2026-12-27.
+
+## Record, 2026-12-27: verification script
+
+What ran:
+
+- `python -m unittest discover -s tests -p "test_*.py"` executed 69 tests and
+  all passed: the 21 existing lint tests plus 48 new tests for
+  `scripts/verify_profile.py`.
+- The verifier ran against `tests/fixtures/verify/clean` and reported
+  `passed`, exit 0: 2 files, 3 links, 1 image, 0 widgets, 0 unverified claims,
+  2 ledger rows.
+- The verifier ran against a hand-written broken package (broken relative link,
+  missing mobile image, empty alt text, two widgets, no plan note, one risky
+  claim, one ledger row with no level). It reported 4 errors and 7 warnings and
+  exited 1, with the line number on every finding. That package was a throwaway
+  test input, not a returned agent artifact.
+
+What the new checks do not do:
+
+- No facts, no rendering, no link fetching. A relative link that resolves can
+  still be the wrong page; an image with alt text can still be unreadable.
+- No check that a claim marked `owner-stated` is true, or that a ledger row
+  describes the sentence it was meant to support.
+- The risky-phrase list is a fixed set of English patterns. Arabic copy and
+  paraphrased claims are not matched.
+- The widget rule only asks whether the plan names the widget service or its alt
+  text. It cannot judge whether the stated reason is a good one.
+
+What was not done:
+
+- No agent-produced package from a real profile request was verified with the
+  new script. The only inputs were the fixture and the throwaway package above.
+- No SKILL.md change: the workflow still calls `check_package.py` only.

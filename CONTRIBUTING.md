@@ -61,6 +61,24 @@ career, so the bar is evidence, not polish.
   `tests/TEST-RESULTS.md` with a date. Do not describe a check you did not
   perform.
 
+## Changing the verification script
+
+- Same rules as the lint: standard library only, no network, no subprocess, no
+  writes, no new dependency.
+- Every finding names the file and the line, or the file alone when the problem
+  is the file itself. A finding nobody can locate is not actionable.
+- Errors are structural facts: a link that does not resolve, an image with no
+  alt text, a ledger row with no evidence level. Warnings are phrases or widgets
+  a person has to confirm. Do not downgrade an error to keep a package green,
+  and do not turn a warning into a silent pass.
+- Add a regression test in `tests/test_verify_profile.py` for every new check or
+  claim pattern, with a positive and a negative case. Keep
+  `tests/fixtures/verify/clean` passing; it is the documented example.
+- Keep the exit codes the same as the lint: 0 no findings, 1 findings, 2 the
+  directory argument is unusable.
+- Do not describe the verifier as a fact check, a render check or an approval
+  check. It reads files and compares strings.
+
 ## Process
 
 - Work on a branch and open a pull request. Do not push directly to `main`.
