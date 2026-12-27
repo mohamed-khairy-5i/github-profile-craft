@@ -101,6 +101,10 @@ github-profile-craft/
 ├── SKILL.md                  # Agent workflow and output contract
 ├── README.md                 # Overview, installation and checks
 ├── LICENSE                   # MIT
+├── SECURITY.md               # Boundaries, what ships, how to review, pinning
+├── CONTRIBUTING.md           # Rubric, asset and claim rules for changes
+├── .github/
+│   └── ISSUE_TEMPLATE/       # Bug report and consent-based showcase forms
 ├── references/               # Supporting guidance, loaded when needed
 │   ├── EXAMPLE.md             # Worked profile package
 │   ├── EVALS.md               # Acceptance cases and scoring
@@ -132,6 +136,9 @@ python scripts/check_package.py /path/to/generated-output
 
 The first command tests the lint script. The second checks the two output files.
 Neither command runs a model, validates a biography or measures reach.
+Before you let an agent use the skill, [SECURITY.md](SECURITY.md) lists what it
+will not do, what is actually in the package, and how to pin a version.
+Changes follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Sources and credit
 

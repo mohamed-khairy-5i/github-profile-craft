@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a defect in the skill text, the lint script, or the docs.
+title: "[bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include access tokens, private repository content, or another
+        person's personal data. For a vulnerability, use the Security tab
+        instead of a public issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What the agent or the script actually did.
+      placeholder: The lint script reported a missing package when the folder path was wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected instead
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The exact command or prompt, and the files involved.
+      placeholder: |
+        1. python scripts/check_package.py ./out
+        2. Observe the exit code and the printed JSON
+    validations:
+      required: true
+  - type: input
+    id: skill-version
+    attributes:
+      label: Skill version or commit
+      description: The version in the SKILL.md frontmatter, or the commit SHA you cloned.
+      placeholder: "2.1 / b9d0b31"
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      description: Which agent product loaded the skill, and its version if you know it.
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed tokens, private repository content, and other people's personal data from this report.
+          required: true
+        - label: I checked the README and tests/TEST-RESULTS.md, and this is not a limitation already listed there.
+          required: false
